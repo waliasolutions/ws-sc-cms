@@ -1,11 +1,11 @@
 # Deployment auf Infomaniak
 
-Zwei Subdomains, zwei Hosting-Typen:
+| Subdomain | Typ | Was läuft hier | Pflicht? |
+| --- | --- | --- | --- |
+| `wscms.walia-solutions.ch` | Web Hosting (statisch) | Sanity Studio (SPA) | ✅ |
+| `wscms-api.walia-solutions.ch` | Node.js Hosting | Fastify API-Wrapper | ⚪️ optional |
 
-| Subdomain | Typ | Was läuft hier |
-| --- | --- | --- |
-| `cms.deine-domain.ch` | Web Hosting (statisch) | Sanity Studio (SPA) |
-| `api.deine-domain.ch` | Node.js Hosting | Fastify API-Wrapper |
+**Hinweis:** Der API-Wrapper ist optional. Websites können `@cms/client` direkt gegen Sanity ansprechen — der Wrapper bringt nur eigene API-Keys, Rate Limit und Logging. Falls (noch) nicht benötigt, einfach Schritt 3 überspringen.
 
 ## 1. Subdomains anlegen (manuell, ~15 Min)
 
@@ -13,8 +13,8 @@ Im Infomaniak Manager:
 
 1. **Hosting → Domains**
 2. Subdomain anlegen:
-   - `cms.deine-domain.ch` → Document Root: `/sites/cms.deine-domain.ch/`
-   - `api.deine-domain.ch` → **Node.js Hosting** auswählen
+   - `wscms.walia-solutions.ch` → Document Root: `/sites/wscms.walia-solutions.ch/`
+   - `wscms-api.walia-solutions.ch` → **Node.js Hosting** auswählen
 3. SSL-Zertifikate (Let's Encrypt, gratis) für beide aktivieren
 4. SSH-Zugang aktivieren (für rsync-Deployment)
 
@@ -49,7 +49,7 @@ EOF
 
 ```bash
 rsync -avz --delete apps/studio/dist/ \
-  USER@SERVER:/sites/cms.deine-domain.ch/
+  USER@SERVER:/sites/wscms.walia-solutions.ch/
 ```
 
 ## 3. API deployen (Node.js)
@@ -67,22 +67,22 @@ pnpm --filter @cms/api build
 
 ```bash
 # Beispiel: rsync inkl. node_modules-Install via Server
-ssh USER@SERVER 'mkdir -p /sites/api.deine-domain.ch'
+ssh USER@SERVER 'mkdir -p /sites/wscms-api.walia-solutions.ch'
 rsync -avz --delete \
   apps/api/dist/ \
   apps/api/package.json \
-  USER@SERVER:/sites/api.deine-domain.ch/
+  USER@SERVER:/sites/wscms-api.walia-solutions.ch/
 
 # Auf dem Server:
 ssh USER@SERVER
-cd /sites/api.deine-domain.ch
+cd /sites/wscms-api.walia-solutions.ch
 npm install --omit=dev
 ```
 
 ### `.env` auf dem Server
 
 ```bash
-# /sites/api.deine-domain.ch/.env
+# /sites/wscms-api.walia-solutions.ch/.env
 PORT=3001
 HOST=127.0.0.1
 NODE_ENV=production
@@ -91,7 +91,7 @@ SANITY_PROJECT_ID=<id>
 SANITY_DATASET=production
 SANITY_USE_CDN=true
 API_KEYS=sk_prod_<random>
-CORS_ORIGINS=https://deine-domain.ch,https://www.deine-domain.ch
+CORS_ORIGINS=https://walia-solutions.ch,https://www.walia-solutions.ch
 RATE_LIMIT_MAX=100
 RATE_LIMIT_WINDOW=1 minute
 ```
@@ -121,8 +121,8 @@ pm2 startup
 
 | Origin | Credentials |
 | --- | --- |
-| `https://cms.deine-domain.ch` | ✅ |
-| `https://api.deine-domain.ch` | ❌ |
+| `https://wscms.walia-solutions.ch` | ✅ |
+| `https://wscms-api.walia-solutions.ch` | ❌ |
 | `http://localhost:3333` (Dev) | ✅ |
 | `http://localhost:3001` (Dev) | ❌ |
 
@@ -130,19 +130,19 @@ pm2 startup
 
 ```bash
 # Studio
-curl -I https://cms.deine-domain.ch
+curl -I https://wscms.walia-solutions.ch
 # → 200 OK, Content-Type: text/html
 
 # API public
-curl https://api.deine-domain.ch/health
+curl https://wscms-api.walia-solutions.ch/health
 # → {"status":"ok",...}
 
 # API authenticated
-curl -H "x-api-key: sk_prod_xxx" https://api.deine-domain.ch/settings
+curl -H "x-api-key: sk_prod_xxx" https://wscms-api.walia-solutions.ch/settings
 # → {...}
 
 # API ohne Key
-curl https://api.deine-domain.ch/settings
+curl https://wscms-api.walia-solutions.ch/settings
 # → 401
 ```
 

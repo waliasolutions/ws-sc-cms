@@ -7,8 +7,8 @@ Headless CMS Plattform basierend auf [Sanity](https://www.sanity.io/). Selbst-ge
 ```
 Sanity Cloud (EU/Frankfurt)
         │
-        ├── apps/studio        Sanity Studio (cms.deine-domain.ch)
-        └── apps/api           Fastify API-Wrapper (api.deine-domain.ch)
+        ├── apps/studio        Sanity Studio (wscms.walia-solutions.ch)
+        └── apps/api           Fastify API-Wrapper (wscms-api.walia-solutions.ch)
                 │
                 └── consumed by → Websites via @cms/client
 ```
@@ -67,8 +67,8 @@ pnpm dev
 | --- | --- |
 | `http://localhost:3333` | ✅ |
 | `http://localhost:3001` | ❌ |
-| `https://cms.deine-domain.ch` | ✅ |
-| `https://api.deine-domain.ch` | ❌ |
+| `https://wscms.walia-solutions.ch` | ✅ |
+| `https://wscms-api.walia-solutions.ch` | ❌ |
 
 ### 5. Deployen
 

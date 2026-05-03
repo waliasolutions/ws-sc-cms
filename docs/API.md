@@ -1,6 +1,6 @@
 # API Reference
 
-Base URL: `https://api.deine-domain.ch` (Production) · `http://localhost:3001` (Dev)
+Base URL: `https://wscms-api.walia-solutions.ch` (Production) · `http://localhost:3001` (Dev)
 
 Alle Antworten sind JSON. Datums-Felder sind ISO 8601 (UTC). Anzeige in `Europe/Zurich` ist Aufgabe des Clients (nutze `@cms/client`'s `formatDate`).
 

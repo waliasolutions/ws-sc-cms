@@ -123,7 +123,7 @@ Für Sprachen ohne JS-SDK oder serverseitige Aggregatoren:
 
 ```bash
 curl -H "x-api-key: sk_prod_xxx" \
-     https://api.deine-domain.ch/posts?limit=10
+     https://wscms-api.walia-solutions.ch/posts?limit=10
 ```
 
 Siehe [`API.md`](./API.md) für alle Endpoints.

@@ -4,7 +4,7 @@
 
 ## Login
 
-1. Gehe auf **https://cms.deine-domain.ch**
+1. Gehe auf **https://wscms.walia-solutions.ch**
 2. Klicke auf **Login** und wähle den Account, mit dem du eingeladen wurdest (Google oder E-Mail-Magic-Link)
 3. Du landest in der Übersicht **Inhalte**
 
@@ -56,5 +56,5 @@ Das Studio funktioniert auf Tablets sehr gut, auf Smartphones eingeschränkt. Em
 
 ## Was tun bei Fragen
 
-- Schreib uns: kontakt@deine-domain.ch
+- Schreib uns: kontakt@walia-solutions.ch
 - Sanity-Hilfe: [www.sanity.io/docs](https://www.sanity.io/docs)
