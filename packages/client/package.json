@@ -1,0 +1,22 @@
+{
+  "name": "@cms/client",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cms/types": "workspace:*",
+    "@sanity/client": "^6.22.0",
+    "@sanity/image-url": "^1.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

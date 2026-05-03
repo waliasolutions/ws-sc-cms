@@ -1,0 +1,21 @@
+{
+  "name": "cms-saas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sanity-based headless CMS SaaS platform (de-CH, Europe/Zurich)",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.1.0",
+    "typescript": "^5.6.0"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
